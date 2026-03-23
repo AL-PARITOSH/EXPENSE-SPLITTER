@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expenses | Expense Splitter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Expense Splitter</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="group.html">Groups</a>
+      <!-- <a href="profile.html">Profile</a> -->
+      <a href="login.html" class="btn outline">Logout</a>
+    </nav>
+  </header>
+
+  <!-- EXPENSES SECTION -->
+  <section class="expenses-section">
+    <div class="container">
+      <h1>Your Expenses</h1>
+      <p>View, add, and manage all your shared expenses here.</p>
+
+      <button class="btn primary" id="add-expense-btn">Add New Expense</button>
+
+      <!-- Filter and Search -->
+      <div class="filters">
+        <input type="text" id="search-expense" placeholder="Search expenses...">
+        <select id="filter-group">
+          <option value="">All Groups</option>
+          <!-- Dynamically populate groups -->
+          <option value="1">Roommates 2023</option>
+          <option value="2">Vacation Trip</option>
+        </select>
+        <select id="filter-category">
+          <option value="">All Categories</option>
+          <option value="food">Food</option>
+          <option value="travel">Travel</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      <!-- Expenses List -->
+      <div class="expenses-list" id="expenses-list">
+        <div class="expense-item">
+          <div class="expense-details">
+            <h3>Dinner at Restaurant</h3>
+            <p>Group: Roommates 2023 | Category: Food | Paid by: You</p>
+            <span class="expense-amount">$75.00</span>
+          </div>
+          <div class="expense-actions">
+            <button class="btn outline small">Edit</button>
+            <button class="btn danger small">Delete</button>
+          </div>
+        </div>
+
+        <div class="expense-item">
+          <div class="expense-details">
+            <h3>Flight Tickets</h3>
+            <p>Group: Vacation Trip | Category: Travel | Paid by: Friend A</p>
+            <span class="expense-amount">$300.00</span>
+          </div>
+          <div class="expense-actions">
+            <button class="btn outline small">Edit</button>
+            <button class="btn danger small">Delete</button>
+          </div>
+        </div>
+
+        <!-- More expenses can be dynamically added -->
+      </div>
+
+      <!-- Pagination (if many expenses) -->
+      <div class="pagination">
+        <button class="btn outline">Previous</button>
+        <span>Page 1 of 1</span>
+        <button class="btn outline">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD EXPENSE MODAL -->
+  <div id="add-expense-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Add New Expense</h2>
+      <form id="add-expense-form">
+        <div class="input-group">
+          <label for="expense-description">Description</label>
+          <input type="text" id="expense-description" name="description" required>
+        </div>
+        <div class="input-group">
+          <label for="expense-amount">Amount</label>
+          <input type="number" id="expense-amount" name="amount" step="0.01" required>
+        </div>
+        <div class="input-group">
+          <label for="expense-group">Group</label>
+          <select id="expense-group" name="group" required>
+            <option value="">Select Group</option>
+            <option value="1">Roommates 2023</option>
+            <option value="2">Vacation Trip</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="expense-category">Category</label>
+          <select id="expense-category" name="category">
+            <option value="food">Food</option>
+            <option value="travel">Travel</option>
+            <option value="entertainment">Entertainment</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="expense-paid-by">Paid By</label>
+          <select id="expense-paid-by" name="paid-by" required>
+            <option value="you">You</option>
+            <!-- Dynamically add group members -->
+            <option value="friend-a">Friend A</option>
+            <option value="friend-b">Friend B</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="expense-date">Date</label>
+          <input type="date" id="expense-date" name="date" required>
+        </div>
+        <button type="submit" class="btn primary">Add Expense</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Expense Splitter ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

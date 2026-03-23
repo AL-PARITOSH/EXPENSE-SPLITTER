@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groups | Expense Splitter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Expense Splitter</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html" class="btn outline">Logout</a>
+    </nav>
+  </header>
+
+  <!-- GROUPS SECTION -->
+  <section class="groups-section">
+    <div class="container">
+      <h1>Your Groups</h1>
+      <p>Manage your expense groups here. Create new ones or view existing ones.</p>
+
+      <div class="group-buttons">
+        <button class="btn primary" id="create-group-btn">Create New Group</button>
+        <button class="btn outline" id="join-group-btn">Join Group</button>
+      </div>
+
+      <div class="groups-grid" id="groups-grid">
+        <!-- Example Group Card -->
+        <div class="group-card">
+          <div class="group-header">
+            <h3>Roommates 2023</h3>
+            <span class="member-count">4 members</span>
+          </div>
+          <p>Total Expenses: $450.00</p>
+          <p>Your Balance: -$25.00</p>
+          <div class="group-actions">
+            <a href="group-details.html?id=1" class="btn outline small">View Details</a>
+            <button class="btn primary small">Add Expense</button>
+          </div>
+        </div>
+
+        <div class="group-card">
+          <div class="group-header">
+            <h3>Vacation Trip</h3>
+            <span class="member-count">3 members</span>
+          </div>
+          <p>Total Expenses: $1200.00</p>
+          <p>Your Balance: +$150.00</p>
+          <div class="group-actions">
+            <a href="group-details.html?id=2" class="btn outline small">View Details</a>
+            <button class="btn primary small">Add Expense</button>
+          </div>
+        </div>
+
+        <!-- More groups can be dynamically added -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATE GROUP MODAL (Hidden by default) -->
+  <div id="create-group-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Create New Group</h2>
+      <form id="create-group-form">
+        <div class="input-group">
+          <label for="group-name">Group Name</label>
+          <input type="text" id="group-name" name="group-name" required>
+        </div>
+        <div class="input-group">
+          <label for="group-description">Description (Optional)</label>
+          <textarea id="group-description" name="group-description"></textarea>
+        </div>
+        <div class="input-group">
+          <label for="members">Add Members (Emails, separated by commas)</label>
+          <input type="text" id="members" name="members" placeholder="e.g., friend1@example.com, friend2@example.com">
+        </div>
+        <button type="submit" class="btn primary">Create Group</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JOIN GROUP MODAL (Hidden by default) -->
+  <div id="join-group-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Join Group</h2>
+      <form id="join-group-form">
+        <div class="input-group">
+          <label for="group-code">Group Code or Invite Link</label>
+          <input type="text" id="group-code" name="group-code" placeholder="Enter group code or paste invite link" required>
+        </div>
+        <button type="submit" class="btn primary">Join Group</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Expense Splitter ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

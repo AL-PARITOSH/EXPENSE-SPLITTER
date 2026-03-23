@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports | Expense Splitter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Expense Splitter</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="groups.html">Groups</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html" class="btn outline">Logout</a>
+    </nav>
+  </header>
+
+  <!-- REPORTS SECTION -->
+  <section class="reports-section">
+    <div class="container">
+      <h1>Expense Reports</h1>
+      <p>Analyze your spending patterns and group expenses with detailed reports.</p>
+
+      <!-- Filters -->
+      <div class="filters">
+        <select id="report-period">
+          <option value="month">This Month</option>
+          <option value="quarter">This Quarter</option>
+          <option value="year">This Year</option>
+          <option value="all">All Time</option>
+        </select>
+        <select id="report-group">
+          <option value="">All Groups</option>
+          <option value="1">Roommates 2023</option>
+          <option value="2">Vacation Trip</option>
+        </select>
+        <button class="btn primary" id="generate-report">Generate Report</button>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="summary-grid">
+        <div class="summary-card">
+          <i class="fa-solid fa-dollar-sign"></i>
+          <h3>Total Spent</h3>
+          <p id="total-spent">$1,650.00</p>
+        </div>
+        <div class="summary-card">
+          <i class="fa-solid fa-users"></i>
+          <h3>Average per Person</h3>
+          <p id="avg-per-person">$412.50</p>
+        </div>
+        <div class="summary-card">
+          <i class="fa-solid fa-chart-pie"></i>
+          <h3>Largest Category</h3>
+          <p id="largest-category">Travel ($800.00)</p>
+        </div>
+        <div class="summary-card">
+          <i class="fa-solid fa-calendar-alt"></i>
+          <h3>Expenses This Month</h3>
+          <p id="expenses-this-month">$450.00</p>
+        </div>
+      </div>
+
+      <!-- Charts Section -->
+      <div class="charts-section">
+        <div class="chart-container">
+          <h2>Expense Breakdown by Category</h2>
+          <div class="chart-placeholder" id="category-chart">
+            <!-- Placeholder for Pie Chart -->
+            <div class="pie-chart">
+              <div class="slice" style="background: #4a90e2; --percentage: 40%;">Food 40%</div>
+              <div class="slice" style="background: #50c878; --percentage: 30%;">Travel 30%</div>
+              <div class="slice" style="background: #ff6b6b; --percentage: 20%;">Entertainment 20%</div>
+              <div class="slice" style="background: #ffd93d; --percentage: 10%;">Other 10%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <h2>Monthly Spending Trend</h2>
+          <div class="chart-placeholder" id="trend-chart">
+            <!-- Placeholder for Line Chart -->
+            <div class="line-chart">
+              <div class="bar" style="height: 60%;">Jan</div>
+              <div class="bar" style="height: 80%;">Feb</div>
+              <div class="bar" style="height: 70%;">Mar</div>
+              <div class="bar" style="height: 90%;">Apr</div>
+              <div class="bar" style="height: 100%;">May</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Report Table -->
+      <div class="report-table">
+        <h2>Detailed Expense Report</h2>
+        <table id="expense-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Group</th>
+              <th>Amount</th>
+              <th>Paid By</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2023-10-01</td>
+              <td>Dinner at Restaurant</td>
+              <td>Food</td>
+              <td>Roommates 2023</td>
+              <td>$75.00</td>
+              <td>You</td>
+            </tr>
+            <tr>
+              <td>2023-10-05</td>
+              <td>Flight Tickets</td>
+              <td>Travel</td>
+              <td>Vacation Trip</td>
+              <td>$300.00</td>
+              <td>Friend A</td>
+            </tr>
+            <!-- More rows can be dynamically added -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Export Options -->
+      <div class="export-options">
+        <h2>Export Report</h2>
+        <button class="btn outline" id="export-pdf">Export as PDF</button>
+        <button class="btn outline" id="export-csv">Export as CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Expense Splitter ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

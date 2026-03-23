@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Expense Splitter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Expense Splitter</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <!-- <a href="#features">Features</a> -->
+      <a href="login.html" class="btn outline">Login</a>
+    </nav>
+  </header>
+
+  <!-- SIGNUP SECTION -->
+  <section class="signup-section">
+    <div class="signup-container">
+      <div class="signup-form">
+        <h2>Join Expense Splitter</h2>
+        <p>Create your account to start managing expenses</p>
+
+        <form action="/signup" method="POST">
+          <div class="input-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+            <i class="fa-solid fa-user"></i>
+          </div>
+
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <div class="input-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirm-password" required>
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <div class="options">
+            <label>
+              <input type="checkbox" name="terms" required> I agree to the <a href="terms.html">Terms & Conditions</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn primary full-width">Sign Up</button>
+        </form>
+
+        <div class="divider">
+          <span>or</span>
+        </div>
+
+        <button class="btn google-btn">
+          <i class="fa-brands fa-google"></i> Sign up with Google
+        </button>
+
+        <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+      </div>
+
+      <div class="signup-image">
+        <img src="assets/undraw_sign-up_qamz.svg" alt="Sign Up Illustration">
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Expense Splitter ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>

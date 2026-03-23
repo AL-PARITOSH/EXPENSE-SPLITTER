@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | Expense Splitter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Expense Splitter</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="groups.html">Groups</a>
+      <a href="expenses.html">Expenses</a>
+      <a href="reports.html">Reports</a>
+      <a href="settle.html">Settle</a>
+      <a href="login.html" class="btn outline">Logout</a>
+    </nav>
+  </header>
+
+  <!-- PROFILE SECTION -->
+  <section class="profile-section">
+    <div class="container">
+      <h1>Your Profile</h1>
+      <p>Manage your account settings and preferences.</p>
+
+      <!-- Profile Info -->
+      <div class="profile-info">
+        <div class="avatar-section">
+          <img src="" alt="Profile Picture" id="profile-avatar">
+          <button class="btn outline small" id="change-avatar">Change Picture</button>
+        </div>
+        <div class="info-details">
+          <h2 id="user-name">Dipika </h2>
+          <p id="user-email">dipi.@example.com</p>
+          <p id="user-joined">Joined: October 2023</p>
+        </div>
+      </div>
+
+      <!-- Edit Profile Form -->
+      <div class="edit-profile">
+        <h2>Edit Profile</h2>
+        <form id="profile-form">
+          <div class="input-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" value="Dipika">
+          </div>
+          <div class="input-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name" value="">
+          </div>
+          <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="dipi.@example.com">
+          </div>
+          <div class="input-group">
+            <label for="phone">Phone (Optional)</label>
+            <input type="tel" id="phone" name="phone" value="+91 9876543210">
+          </div>
+          <button type="submit" class="btn primary">Save Changes</button>
+        </form>
+      </div>
+
+      <!-- Account Settings -->
+      <!-- <div class="account-settings">
+        <h2>Account Settings</h2>
+        <div class="setting-item">
+          <h3>Change Password</h3>
+          <button class="btn outline" id="change-password-btn">Change Password</button>
+        </div>
+        <div class="setting-item">
+          <h3>Notification Preferences</h3>
+          <label>
+            <input type="checkbox" id="email-notifications" checked> Email notifications
+          </label>
+          <label>
+            <input type="checkbox" id="push-notifications"> Push notifications
+          </label>
+        </div>
+        <div class="setting-item">
+          <h3>Privacy Settings</h3>
+          <label>
+            <input type="checkbox" id="profile-visibility" checked> Make profile visible to group members
+          </label>
+        </div>
+        <div class="setting-item">
+          <h3>Delete Account</h3>
+          <button class="btn danger" id="delete-account-btn">Delete Account</button>
+        </div>
+      </div> -->
+
+      <!-- Activity Summary -->
+      <div class="activity-summary">
+        <h2>Activity Summary</h2>
+        <div class="summary-stats">
+          <div class="stat">
+            <h3>Groups Joined</h3>
+            <p>3</p>
+          </div>
+          <div class="stat">
+            <h3>Expenses Added</h3>
+            <p>25</p>
+          </div>
+          <div class="stat">
+            <h3>Total Spent</h3>
+            <p>$1,250.00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="change-password-modal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Change Password</h2>
+      <form id="change-password-form">
+        <div class="input-group">
+          <label for="current-password">Current Password</label>
+          <input type="password" id="current-password" name="current-password" required>
+        </div>
+        <div class="input-group">
+          <label for="new-password">New Password</label>
+          <input type="password" id="new-password" name="new-password" required>
+        </div>
+        <div class="input-group">
+          <label for="confirm-new-password">Confirm New Password</label>
+          <input type="password" id="confirm-new-password" name="confirm-new-password" required>
+        </div>
+        <button type="submit" class="btn primary">Change Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Expense Splitter ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+  <script>
+    // Wait for DOM to load
+document.addEventListener("DOMContentLoaded", () => {
+  /* =========================
+     PROFILE EDIT FORM
+  ========================= */
+  const profileForm = document.getElementById("profile-form");
+  const userName = document.getElementById("user-name");
+  const userEmail = document.getElementById("user-email");
+
+  profileForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const firstName = document.getElementById("first-name").value.trim();
+    const lastName = document.getElementById("last-name").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (!firstName || !lastName || !email) {
+      alert("Please fill all required fields.");
+      return;
+    }
+
+    userName.textContent = `${firstName} ${lastName}`;
+    userEmail.textContent = email;
+
+    alert("Profile updated successfully.");
+  });
+
+  /* =========================
+     AVATAR CHANGE (LOCAL PREVIEW)
+  ========================= */
+  const changeAvatarBtn = document.getElementById("change-avatar");
+  const avatarImg = document.getElementById("profile-avatar");
+
+  changeAvatarBtn.addEventListener("click", () => {
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = "image/*";
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    fileInput.click();
+  });
+
+  /* =========================
+     CHANGE PASSWORD MODAL
+  ========================= */
+  const changePasswordBtn = document.getElementById("change-password-btn");
+  const passwordModal = document.getElementById("change-password-modal");
+  const closeModalBtn = passwordModal?.querySelector(".close");
+
+  changePasswordBtn?.addEventListener("click", () => {
+    passwordModal.style.display = "flex";
+  });
+
+  closeModalBtn?.addEventListener("click", () => {
+    passwordModal.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === passwordModal) {
+      passwordModal.style.display = "none";
+    }
+  });
+
+  /* =========================
+     CHANGE PASSWORD FORM
+  ========================= */
+  const passwordForm = document.getElementById("change-password-form");
+
+  passwordForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const current = document.getElementById("current-password").value;
+    const newPass = document.getElementById("new-password").value;
+    const confirm = document.getElementById("confirm-new-password").value;
+
+    if (!current || !newPass || !confirm) {
+      alert("Please fill all fields.");
+      return;
+    }
+
+    if (newPass !== confirm) {
+      alert("New passwords do not match.");
+      return;
+    }
+
+    alert("Password changed successfully.");
+    passwordForm.reset();
+    passwordModal.style.display = "none";
+  });
+
+  /* =========================
+     DELETE ACCOUNT (SAFE CONFIRM)
+  ========================= */
+  const deleteAccountBtn = document.getElementById("delete-account-btn");
+
+  deleteAccountBtn?.addEventListener("click", () => {
+    const confirmDelete = confirm(
+      "Are you sure you want to delete your account? This action cannot be undone."
+    );
+
+    if (confirmDelete) {
+      alert("Account deleted (demo behavior).");
+      // Later: redirect or API call
+    }
+  });
+});
+
+  </script>
+</body>
+</html>

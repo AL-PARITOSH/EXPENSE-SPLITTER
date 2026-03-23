@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settle Up | Expense Splitter</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Expense Splitter</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="groups.html">Groups</a>
+      <a href="expenses.html">Expenses</a>
+      <!-- <a href="reports.html">Reports</a> -->
+      <!-- <a href="profile.html">Profile</a> -->
+      <a href="login.html" class="btn outline">Logout</a>
+    </nav>
+  </header>
+
+  <!-- SETTLE SECTION -->
+  <section class="settle-section">
+    <div class="container">
+      <h1>Settle Up</h1>
+      <p>Resolve outstanding balances with your group members.</p>
+
+      <!-- Overall Balance -->
+      <div class="balance-summary">
+        <h2>Your Overall Balance</h2>
+        <p id="overall-balance" class="balance-amount positive">+$125.00</p>
+        <p>You are owed this amount in total.</p>
+      </div>
+
+      <!-- Settle with Individuals -->
+      <div class="settle-list">
+        <h2>Settle with Members</h2>
+        <div class="settle-item">
+          <div class="member-info">
+            <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Friend A" class="avatar">
+            <div>
+              <h3>Friend A</h3>
+              <p>Roommates 2023</p>
+            </div>
+          </div>
+          <div class="balance-info">
+            <p class="amount positive">You owe $50.00</p>
+            <button class="btn primary small">Settle</button>
+          </div>
+        </div>
+
+        <div class="settle-item">
+          <div class="member-info">
+            <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Friend B" class="avatar">
+            <div>
+              <h3>Friend B</h3>
+              <p>Vacation Trip</p>
+            </div>
+          </div>
+          <div class="balance-info">
+            <p class="amount negative">Owes you $75.00</p>
+            <button class="btn outline small">Remind</button>
+          </div>
+        </div>
+
+        <!-- More items can be dynamically added -->
+      </div>
+
+      <!-- Payment Methods -->
+      <!-- <div class="payment-methods">
+        <h2>Payment Methods</h2>
+        <div class="methods-grid">
+          <div class="method-card">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Credit/Debit Card</h3>
+            <p>Pay securely online</p>
+            <button class="btn primary">Pay Now</button>
+          </div>
+          <div class="method-card">
+            <i class="fa-solid fa-mobile-alt"></i>
+            <h3>Mobile Payment</h3>
+            <p>Use Venmo, PayPal, etc.</p>
+            <button class="btn outline">Send Request</button>
+          </div>
+          <div class="method-card">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <h3>Cash</h3>
+            <p>In-person payment</p>
+            <button class="btn outline">Mark as Paid</button>
+          </div>
+        </div>
+      </div> -->
+
+      <!-- Settlement History -->
+      <div class="settlement-history">
+        <h2>Recent Settlements</h2>
+        <div class="history-list">
+          <div class="history-item">
+            <p>You paid Friend A $25.00 via Venmo</p>
+            <span>2 days ago</span>
+          </div>
+          <div class="history-item">
+            <p>Friend B paid you $50.00 in cash</p>
+            <span>1 week ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Expense Splitter ❤️</p>
+      <div class="social-links">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="js/script.js"></script>
+</body>
+</html>
